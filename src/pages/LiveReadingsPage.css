@@ -1,0 +1,193 @@
+/* ==========================================================================
+   OQES — Modern LiveReadingsPage Stylesheet (2026 Edition)
+   Real-Time Telemetry, KPI Stat Cards, Dynamic Chart, and Table Feed.
+   ========================================================================== */
+
+.live-page {
+  padding: 48px 0 96px;
+  position: relative;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.live-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ─── 1. Live KPI Cards ─── */
+.live-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 36px;
+}
+
+.live-kpi-card {
+  background: var(--grad-card);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-2xl);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.live-kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-primary);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.live-kpi-card:hover {
+  border-color: var(--clr-border-hover);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
+.live-kpi-card:hover::before {
+  opacity: 1;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--clr-text-muted);
+  font-weight: 700;
+}
+
+.kpi-value {
+  font-family: var(--font-head);
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--clr-text-primary);
+}
+
+.kpi-unit {
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.75;
+  margin-left: 4px;
+  color: var(--clr-text-secondary);
+}
+
+.live-mini-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ─── 2. SVG Telemetry Chart ─── */
+.live-chart-card {
+  margin-bottom: 36px;
+  padding: 30px;
+  background: var(--clr-surface-card);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.live-chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--grad-primary);
+}
+
+.live-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.live-chart-title {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--clr-text-primary);
+}
+
+.live-chart-body {
+  height: 160px;
+  overflow: hidden;
+  background: var(--input-bg);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  border: 1px solid var(--clr-border-subtle);
+  position: relative;
+}
+
+.live-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── 3. Telemetry Table ─── */
+.live-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--clr-border-subtle);
+}
+
+.live-table-header h3 {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--clr-text-primary);
+}
+
+/* ─── 4. Quick Actions ─── */
+.live-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .live-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .live-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

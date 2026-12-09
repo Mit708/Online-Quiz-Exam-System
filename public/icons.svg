@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="100" height="100" rx="22" fill="url(#g1)"/>
+  <!-- Inner glow overlay -->
+  <rect width="100" height="100" rx="22" fill="url(#g2)" opacity="0.25"/>
+  <!-- Abstract quiz/check symbol: stylized Q with checkmark -->
+  <!-- Outer circle of Q -->
+  <circle cx="47" cy="46" r="22" fill="none" stroke="white" stroke-width="7" opacity="0.95"/>
+  <!-- Stem of Q -->
+  <line x1="63" y1="62" x2="74" y2="74" stroke="white" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
+  <!-- Checkmark inside Q -->
+  <polyline points="37,46 44,54 58,38" fill="none" stroke="#06b6d4" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
